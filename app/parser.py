@@ -110,8 +110,14 @@ def _detect_meal(segment: str) -> str:
 
 
 def _detect_days(segment: str) -> int:
-    m = re.search(r"(\d+)\s*(?:din|days|day)", segment)
-    return int(m.group(1)) if m else 3
+    # Find all "<number> din/days" occurrences and pick a realistic duration (1-60 days),
+    # avoiding drug strength numbers like "500 din mein ek baar"
+    matches = re.findall(r"\b(\d{1,3})\s*(?:din|days|day)\b", segment)
+    for m in matches:
+        val = int(m)
+        if 1 <= val <= 60:
+            return val
+    return 3
 
 
 def extract_medications(text: str, lang: str = "hi") -> List[Dict[str, Any]]:

@@ -251,7 +251,7 @@ async function init() {
   const data = await res.json();
   const container = document.getElementById("sampleContainer");
 
-  data.samples.forEach((sample, idx) => {
+  data.samples.forEach((sample) => {
     const btn = document.createElement("button");
     btn.className = "sample-btn";
     btn.textContent = sample.title;
@@ -260,11 +260,6 @@ async function init() {
       parseTranscript(sample.transcript);
     };
     container.appendChild(btn);
-
-    if (idx === 0) {
-      transcriptBox.value = sample.transcript;
-      parseTranscript(sample.transcript);
-    }
   });
 }
 
