@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPD-Scribe | Voice-First Clinical Assistant for Bharat</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">🩺</div>
+      <div>
+        <h1>OPD-Scribe</h1>
+        <p>Voice-First Clinical Dictation & Vernacular Care Card for Bharat</p>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="lang-picker">
+        <span>Patient Language:</span>
+        <select id="patientLang">
+          <option value="hi" selected>हिन्दी (Hindi)</option>
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+        </select>
+      </label>
+      <span class="status-pill" id="engineStatus">● Keyless Local Engine Ready</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Voice Capture Section -->
+    <section class="voice-panel card">
+      <div class="voice-header">
+        <div>
+          <h2>1. Speak Consultation (Hinglish / Indian English)</h2>
+          <p class="hint">Speak patient details, symptoms, vitals, medicines, and lab tests naturally—or click a sample case below.</p>
+        </div>
+        <div class="mic-actions">
+          <button id="micBtn" class="btn btn-primary">
+            <span class="pulse-dot"></span> Start Live Mic
+          </button>
+          <button id="editMicBtn" class="btn btn-secondary" disabled>
+            🎙️ Voice Edit Rx
+          </button>
+        </div>
+      </div>
+
+      <div class="waveform-bar" id="waveform">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <textarea
+        id="transcriptBox"
+        rows="3"
+        placeholder="Spoken Hinglish transcript appears here... e.g. 'Patient Sunita, 52 female, 4 din se bukhar aur khansi hai, BP 135/85, Azithromycin 500 din mein ek baar khane ke baad 3 din...'"
+      ></textarea>
+
+      <div class="toolbar">
+        <div class="sample-pills" id="sampleContainer"></div>
+        <div class="action-buttons">
+          <button id="parseBtn" class="btn btn-dark">⚡ Structure Prescription</button>
+          <button id="speakConfirmBtn" class="btn btn-outline">🔊 Speak Summary</button>
+        </div>
+      </div>
+
+      <div id="safetyBanner" class="safety-banner hidden"></div>
+    </section>
+
+    <!-- Split Screen Output -->
+    <section class="split-grid">
+      <!-- Left: Doctor's Digital Rx -->
+      <div class="card rx-card" id="doctorRxCard">
+        <div class="card-header">
+          <div>
+            <span class="tag tag-blue">DOCTOR DIGITAL RX</span>
+            <h3>Standardized Clinical Record</h3>
+          </div>
+          <button onclick="window.print()" class="btn btn-sm btn-outline">🖨️ Print / PDF</button>
+        </div>
+
+        <div class="patient-strip">
+          <div><strong>Patient:</strong> <span id="rxName">Sunita</span></div>
+          <div><strong>Age/Sex:</strong> <span id="rxAgeSex">52 yrs / Female</span></div>
+          <div><strong>ABHA Ready:</strong> <span class="badge-green">FHIR Structured</span></div>
+        </div>
+
+        <div class="vitals-row" id="rxVitals">
+          <span class="vital-chip">BP: 135/85 mmHg</span>
+        </div>
+
+        <div class="rx-block">
+          <h4>Chief Complaints / Symptoms</h4>
+          <ul id="rxSymptoms" class="chip-list"></ul>
+        </div>
+
+        <div class="rx-block">
+          <h4>Prescribed Medications (Rx)</h4>
+          <table class="med-table">
+            <thead>
+              <tr>
+                <th>Medicine</th>
+                <th>Dosage</th>
+                <th>Frequency & Timing</th>
+                <th>Days</th>
+              </tr>
+            </thead>
+            <tbody id="rxMedBody"></tbody>
+          </table>
+        </div>
+
+        <div class="rx-block">
+          <h4>Recommended Lab Investigations</h4>
+          <ul id="rxLabs" class="chip-list"></ul>
+        </div>
+      </div>
+
+      <!-- Right: Patient Vernacular Care Card -->
+      <div class="card patient-card">
+        <div class="card-header">
+          <div>
+            <span class="tag tag-green">PATIENT CARE CARD</span>
+            <h3 id="patientCardTitle">मरीज के लिए दवा की जानकारी (हिन्दी)</h3>
+          </div>
+          <button id="whatsappBtn" class="btn btn-sm btn-whatsapp">📲 WhatsApp Preview</button>
+        </div>
+
+        <div class="patient-greeting" id="patientGreeting">
+          नमस्ते <strong>Sunita</strong> जी, आपकी दवाइयों का समय नीचे दिया गया है:
+        </div>
+
+        <div id="vernacularMedsList" class="vernacular-list"></div>
+
+        <div class="lab-note" id="vernacularLabNote"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

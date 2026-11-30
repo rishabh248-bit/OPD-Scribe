@@ -1,0 +1,172 @@
+"""
+Curated Indian Pharmacopoeia & Vernacular Translation Dictionary
+Maps common Indian drugs, phonetic variants, dosages, and Hindi/Marathi/Tamil instructions.
+"""
+
+INDIAN_MEDICINES = {
+    "paracetamol": {
+        "canonical": "Tab. Paracetamol",
+        "aliases": ["paracetamol", "pcm", "dolo", "dolo 650", "calpol", "crocin"],
+        "default_dose": "650 mg",
+        "safe_doses": ["500", "650"],
+        "category": "Antipyretic / Analgesic",
+        "hi": "पैरासिटामोल (बुखार और दर्द के लिए)",
+        "mr": "पॅरासिटामॉल (ताप आणि वेदनेसाठी)",
+        "ta": "பாராசிட்டமால் (காய்ச்சல் மற்றும் வலிக்கு)",
+    },
+    "azithromycin": {
+        "canonical": "Tab. Azithromycin",
+        "aliases": ["azithromycin", "azithral", "azee", "azithro"],
+        "default_dose": "500 mg",
+        "safe_doses": ["250", "500"],
+        "category": "Antibiotic (Macrolide)",
+        "hi": "एज़िथ्रोमाइसिन (एंटीबायोटिक - पूरा कोर्स लें)",
+        "mr": "अ‍ॅझिथ्रोमायसिन (अँटीबायोटिक - पूर्ण कोर्स घ्या)",
+        "ta": "அசித்ரோமைசின் (ஆன்டிபயாடிக் - முழுமையாக எடுத்துக்கொள்ளவும்)",
+    },
+    "amoxicillin": {
+        "canonical": "Cap. Amoxicillin + Clavulanate",
+        "aliases": ["amoxicillin", "augmentin", "moxikind", "clavam", "amox"],
+        "default_dose": "625 mg",
+        "safe_doses": ["250", "500", "625"],
+        "category": "Antibiotic",
+        "hi": "एमोक्सिसिलिन (संक्रमण के लिए एंटीबायोटिक)",
+        "mr": "अ‍ॅमॉक्सिसिलिन (संसर्गासाठी अँटीबायोटिक)",
+        "ta": "அமோக்ஸிசிலின் (தொற்றுக்கான ஆன்டிபயாடிக்)",
+    },
+    "pantoprazole": {
+        "canonical": "Tab. Pantoprazole",
+        "aliases": ["pantoprazole", "pan 40", "pan d", "pantocid", "panto"],
+        "default_dose": "40 mg",
+        "safe_doses": ["20", "40"],
+        "category": "Antacid / PPI",
+        "hi": "पैंटोप्राज़ोल (गैस और एसिडिटी के लिए)",
+        "mr": "पॅन्टोप्राझोल (गॅस आणि अ‍ॅसिडिटीसाठी)",
+        "ta": "பான்டோபிரசோல் (வாயு மற்றும் அசிடிட்டிக்கு)",
+    },
+    "cetirizine": {
+        "canonical": "Tab. Cetirizine",
+        "aliases": ["cetirizine", "levocetirizine", "cetzine", "okacet", "montair lc"],
+        "default_dose": "10 mg",
+        "safe_doses": ["5", "10"],
+        "category": "Antihistamine (Allergy)",
+        "hi": "सेटिरिज़ीन (एलर्जी और जुकाम के लिए)",
+        "mr": "सेटिरिझिन (अ‍ॅलर्जी आणि सर्दीसाठी)",
+        "ta": "செட்டிரிசைன் (ஒவ்வாமை மற்றும் சளிக்கு)",
+    },
+    "metformin": {
+        "canonical": "Tab. Metformin",
+        "aliases": ["metformin", "glycomet", "glucophage"],
+        "default_dose": "500 mg",
+        "safe_doses": ["250", "500", "850", "1000"],
+        "category": "Antidiabetic",
+        "hi": "मेटफॉर्मिन (शुगर नियंत्रण के लिए)",
+        "mr": "मेटफॉर्मिन (मधुमेह नियंत्रणासाठी)",
+        "ta": "மெட்ஃபார்மின் (சர்க்கரை கட்டுப்பாட்டிற்கு)",
+    },
+    "amlodipine": {
+        "canonical": "Tab. Amlodipine",
+        "aliases": ["amlodipine", "amlong", "stamlo"],
+        "default_dose": "5 mg",
+        "safe_doses": ["2.5", "5", "10"],
+        "category": "Antihypertensive (BP)",
+        "hi": "एम्लोडिपिन (ब्लड प्रेशर नियंत्रण के लिए)",
+        "mr": "अ‍ॅम्लोडिपिन (रक्तदाब नियंत्रणासाठी)",
+        "ta": "அம்லோடிபைன் (இரத்த அழுத்த கட்டுப்பாட்டிற்கு)",
+    },
+    "ors": {
+        "canonical": "Sachet ORS (Electrolyte Powder)",
+        "aliases": ["ors", "electral", "o r s", "electrolyte"],
+        "default_dose": "1 Sachet in 1L water",
+        "safe_doses": ["1"],
+        "category": "Rehydration",
+        "hi": "ओआरएस घोल (1 लीटर उबले ठंडे पानी में मिलाकर पिएं)",
+        "mr": "ओआरएस पावडर (1 लिटर पाण्यात मिसळून प्या)",
+        "ta": "ஓஆர்எஸ் கரைசல் (1 லிட்டர் தண்ணீரில் கலந்து குடிக்கவும்)",
+    },
+}
+
+SYMPTOM_LEXICON = {
+    "bukhar": "Fever",
+    "fever": "Fever",
+    "khansi": "Cough",
+    "sukhi khansi": "Dry Cough",
+    "cough": "Cough",
+    "gale mein dard": "Sore Throat",
+    "sore throat": "Sore Throat",
+    "sar dard": "Headache",
+    "headache": "Headache",
+    "pet dard": "Abdominal Pain",
+    "gas": "Acidity / Gastritis",
+    "acidity": "Acidity / Gastritis",
+    "chakkar": "Dizziness / Vertigo",
+    "kamzori": "General Weakness",
+    "jukam": "Cold / Coryza",
+    "cold": "Cold / Coryza",
+    "ulti": "Nausea / Vomiting",
+    "dast": "Loose Motions / Diarrhea",
+}
+
+LAB_TESTS = {
+    "cbc": "Complete Blood Count (CBC)",
+    "blood sugar": "Fasting & PP Blood Sugar",
+    "sugar": "Random Blood Sugar (RBS)",
+    "hba1c": "HbA1c (3-Month Glucose)",
+    "lipid": "Lipid Profile",
+    "thyroid": "Thyroid Profile (TSH)",
+    "tft": "Thyroid Function Test (TFT)",
+    "lft": "Liver Function Test (LFT)",
+    "kft": "Kidney Function Test (KFT)",
+    "dengue": "Dengue NS1 & IgM/IgG",
+    "malaria": "Malaria Parasite Antigen",
+    "typhoid": "Widal / TyphiDot Test",
+    "x-ray": "Chest X-Ray PA View",
+    "xray": "Chest X-Ray PA View",
+    "ecg": "12-Lead ECG",
+}
+
+FREQUENCY_TRANSLATIONS = {
+    "OD": {
+        "en": "Once daily (1-0-0)",
+        "hi": "दिन में 1 बार (सुबह)",
+        "mr": "दिवसातून 1 वेळा (सकाळी)",
+        "ta": "தினமும் 1 முறை (காலை)",
+        "slots": ["morning"],
+    },
+    "BD": {
+        "en": "Twice daily (1-0-1)",
+        "hi": "दिन में 2 बार (सुबह और रात)",
+        "mr": "दिवसातून 2 वेळा (सकाळी आणि रात्री)",
+        "ta": "தினமும் 2 முறை (காலை மற்றும் இரவு)",
+        "slots": ["morning", "night"],
+    },
+    "TDS": {
+        "en": "Thrice daily (1-1-1)",
+        "hi": "दिन में 3 बार (सुबह, दोपहर, रात)",
+        "mr": "दिवसातून 3 वेळा (सकाळी, दुपारी, रात्री)",
+        "ta": "தினமும் 3 முறை (காலை, மதியம், இரவு)",
+        "slots": ["morning", "afternoon", "night"],
+    },
+    "SOS": {
+        "en": "As needed (SOS)",
+        "hi": "जरूरत पड़ने पर (बुखार/दर्द होने पर)",
+        "mr": "गरज भासल्यास (ताप/वेदना असल्यास)",
+        "ta": "தேவைப்படும்போது மட்டும்",
+        "slots": ["sos"],
+    },
+}
+
+MEAL_TRANSLATIONS = {
+    "after_food": {
+        "en": "After meals",
+        "hi": "खाना खाने के बाद",
+        "mr": "जेवणानंतर",
+        "ta": "உணவுக்குப் பிறகு",
+    },
+    "before_food": {
+        "en": "Before meals (empty stomach)",
+        "hi": "खाली पेट / खाने से पहले",
+        "mr": "रिकाम्या पोटी / जेवणापूर्वी",
+        "ta": "வெறும் வயிற்றில் / உணவுக்கு முன்",
+    },
+}
