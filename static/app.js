@@ -41,15 +41,14 @@ if (SpeechRecognition) {
     }
     const combined = (finalTranscriptBuffer + interim).trim();
     if (voiceMode === "new") {
+      // Only show live text while speaking; wait until Stop Listening to parse & speak back
       transcriptBox.value = combined;
-      if (combined.length > 5) {
-        parseTranscript(combined);
-      }
     } else if (finalTranscriptBuffer.trim()) {
-      applyVoiceEdit(finalTranscriptBuffer.trim());
+      const cmd = finalTranscriptBuffer.trim();
       finalTranscriptBuffer = "";
       manualStop = true;
       recognition.stop();
+      applyVoiceEdit(cmd);
     }
   };
 
@@ -91,7 +90,11 @@ micBtn.addEventListener("click", () => {
   if (isRecording) {
     manualStop = true;
     recognition.stop();
+    if (voiceMode === "new" && transcriptBox.value.trim()) {
+      parseTranscript(transcriptBox.value.trim());
+    }
   } else {
+    window.speechSynthesis.cancel();
     voiceMode = "new";
     finalTranscriptBuffer = "";
     transcriptBox.value = "";
