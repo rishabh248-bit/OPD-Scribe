@@ -12,41 +12,66 @@ const safetyBanner = document.getElementById("safetyBanner");
 
 // Initialize Web Speech API if supported by browser
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let manualStop = false;
+let finalTranscriptBuffer = "";
+
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
   recognition.lang = "en-IN";
-  recognition.continuous = false;
+  recognition.continuous = true;
   recognition.interimResults = true;
 
   recognition.onstart = () => {
     isRecording = true;
+    manualStop = false;
     waveform.classList.add("active");
     micBtn.classList.add("recording");
     micBtn.textContent = "⏹ Stop Listening";
   };
 
   recognition.onresult = (event) => {
-    let text = "";
-    for (let i = 0; i < event.results.length; i++) {
-      text += event.results[i][0].transcript;
-    }
-    if (voiceMode === "new") {
-      transcriptBox.value = text;
-    }
-    if (event.results[event.results.length - 1].isFinal) {
-      if (voiceMode === "new") {
-        parseTranscript(text);
+    let interim = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const piece = event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        finalTranscriptBuffer += piece + " ";
       } else {
-        applyVoiceEdit(text);
+        interim += piece;
       }
+    }
+    const combined = (finalTranscriptBuffer + interim).trim();
+    if (voiceMode === "new") {
+      transcriptBox.value = combined;
+      if (combined.length > 5) {
+        parseTranscript(combined);
+      }
+    } else if (finalTranscriptBuffer.trim()) {
+      applyVoiceEdit(finalTranscriptBuffer.trim());
+      finalTranscriptBuffer = "";
+      manualStop = true;
+      recognition.stop();
     }
   };
 
-  recognition.onerror = () => {
-    stopRecordingUI();
+  recognition.onerror = (event) => {
+    console.warn("Speech error:", event.error);
+    if (event.error === "network") {
+      alert("Browser blocked cloud speech service (common in Brave). Open http://127.0.0.1:3000 in Microsoft Edge or Chrome for live mic!");
+      manualStop = true;
+    } else if (event.error === "not-allowed") {
+      alert("Microphone permission denied. Please allow mic access in the browser address bar.");
+      manualStop = true;
+    }
   };
 
   recognition.onend = () => {
+    // Auto-restart if user hasn't clicked Stop yet
+    if (!manualStop && isRecording) {
+      try {
+        recognition.start();
+        return;
+      } catch (e) {}
+    }
     stopRecordingUI();
   };
 }
@@ -60,13 +85,16 @@ function stopRecordingUI() {
 
 micBtn.addEventListener("click", () => {
   if (!recognition) {
-    alert("Live microphone requires Chrome/Edge. Use the sample cases below to test immediately!");
+    alert("Live microphone requires Chrome or Edge. Use the sample cases below to test immediately!");
     return;
   }
   if (isRecording) {
+    manualStop = true;
     recognition.stop();
   } else {
     voiceMode = "new";
+    finalTranscriptBuffer = "";
+    transcriptBox.value = "";
     recognition.start();
   }
 });
